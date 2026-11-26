@@ -290,6 +290,12 @@ Suggested screenshots:
 - Daily Report page --> screenshots/daily-report.png
 - Month-to-Date --> screenshots/monthly-reports.png
 
+## Application Demo Video
+
+Watch the 2–3 minute screen recording demonstrating the Sweety Blood Glucose Tracker application:
+
+https://drive.google.com/file/d/1PWaKSzTjOlKdUKvY3T2gwva70jSe17Tq/view?usp=sharing
+
 ## Future Improvements
 
 Potential enhancements include:
