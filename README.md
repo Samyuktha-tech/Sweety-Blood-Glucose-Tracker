@@ -1,135 +1,315 @@
+# Sweety – Blood Glucose Tracker
 
-# Sweety Backend
+A full-stack web application that helps users record, manage and monitor their daily blood glucose readings. Sweety provides secure authentication, reading management, glucose reports and a monthly trend chart through a clean and responsive interface.
 
-Backend API for the Sweety Blood Glucose Tracker application.
+## Project Overview
 
-## Technologies
+Sweety is designed to help users maintain their blood glucose records in one place. Users can create an account, securely log in, record glucose readings for different daily time slots, update or delete their readings, and review their glucose history through reports and visual charts.
 
-- Node.js
-- Express.js
-- PostgreSQL
-- JSON Web Token (JWT)
-- bcrypt
-- REST API
+The application follows a full-stack architecture using React.js for the frontend, Node.js and Express.js for the backend, and PostgreSQL for database management.
 
-## Features
+## Key Features
 
-- User registration and login
-- Secure password hashing
-- JWT authentication
-- Create, read, update and delete glucose readings
-- User-specific reading access
-- Daily glucose reports
-- Month-to-date reports
-- Previous month reports
-- Input validation and error handling
+### Authentication and Security
+- User registration and login.
+- Password hashing using bcrypt.
+- JWT-based authentication.
+- Protected routes and authenticated API access.
+- User-specific reading access to ensure data isolation.
+
+### Blood Glucose Readings
+- Add, view, update and delete glucose readings.
+- Record readings by date and time slot.
+- Supported time slots:
+  - Morning
+  - After Breakfast
+  - After Lunch
+  - After Dinner
+- Validate glucose values between 40 and 600 mg/dL.
+- Prevent duplicate readings for the same user, date and time slot.
+- Restrict future-dated readings.
+- Allow a maximum of four readings per day.
+
+### Dashboard
+- Display today's total readings.
+- Show the highest, lowest and average glucose values.
+- Display today's individual readings.
+- Visualize monthly glucose trends using a line chart.
+
+### Reports
+- Daily glucose report.
+- Month-to-date report.
+- Previous month's report.
+- Maximum, minimum, average and total reading calculations.
+- Individual readings and time slots in the daily report.
+- Appropriate empty states when no readings are available.
+
+## Technology Stack
+
+| Layer | Technologies |
+|---|---|
+| Frontend | React.js, JavaScript, HTML5, CSS3 |
+| Build Tool | Vite |
+| Chart Library | Recharts |
+| API Integration | Axios |
+| Routing | React Router DOM |
+| Backend | Node.js, Express.js |
+| Database | PostgreSQL |
+| Authentication | JWT |
+| Password Security | bcrypt |
+| Development Tools | VS Code, Postman, pgAdmin, Git, GitHub |
 
 ## Project Structure
 
 ```text
-backend/
-├── config/
-│   └── db.js
-├── controllers/
-│   ├── authController.js
-│   ├── readingController.js
-│   └── reportController.js
-├── middleware/
-│   └── authMiddleware.js
-├── routes/
-│   ├── authRoutes.js
-│   ├── readingRoutes.js
-│   └── reportRoutes.js
-├── scripts/
-│   └── seed.js
-├── tests/
-├── app.js
-├── server.js
-├── package.json
-├── .env.example
+Sweety-Blood-Glucose-Tracker/
+│
+├── backend/
+│   ├── config/
+│   ├── controllers/
+│   ├── middleware/
+│   ├── routes/
+│   ├── scripts/
+│   │   └── seed.js
+│   ├── .env.example
+│   └── package.json
+│
+├── frontend/
+│   ├── src/
+│   │   ├── components/
+│   │   ├── context/
+│   │   ├── pages/
+│   │   ├── services/
+│   │   ├── App.jsx
+│   │   ├── App.css
+│   │   └── index.css
+│   └── package.json
+│
+├── postman/
+├── .gitignore
 └── README.md
 ```
 
-## Installation
+## Prerequisites
 
-1. Clone the repository.
-2. Open the backend folder.
-3. Install dependencies:
+Make sure the following software is installed:
+
+- Node.js and npm
+- PostgreSQL
+- pgAdmin (optional, for database management)
+- Git
+- VS Code or another code editor
+
+## Installation and Setup
+
+### 1. Clone the Repository
 
 ```bash
+git clone <YOUR_GITHUB_REPOSITORY_URL>
+cd Sweety-Blood-Glucose-Tracker
+```
+
+### 2. Database Setup
+
+1. Start your PostgreSQL server.
+2. Open pgAdmin.
+3. Create a database named `sweety_db`:
+
+```sql
+CREATE DATABASE sweety_db;
+```
+
+4. Open the newly created database using the Query Tool.
+5. Execute the SQL file located at `backend/database/schema.sql` to create the required tables and constraints.
+
+**Database Tables**
+
+**Users**
+- Stores registered user information.
+- Stores securely hashed passwords.
+
+**Readings**
+- Stores user-specific blood glucose readings.
+- Maintains reading date, time slot, and glucose value.
+- Associates each reading with its respective user.
+### 3. Backend Setup
+
+Open a terminal in the project root and run:
+
+```bash
+cd backend
 npm install
 ```
 
-4. Create a PostgreSQL database named `sweety_db`.
-5. Create the required users and readings tables.
-6. Copy `.env.example` to `.env`.
-7. Update the database credentials and JWT secret.
+Create a `.env` file inside the `backend` directory.
 
-## Run the Backend
+Configure the following environment variables with your local PostgreSQL credentials:
 
-Development:
+```env
+PORT=5000
 
-```bash
-npm run dev
+DB_HOST=localhost
+DB_PORT=5432
+DB_NAME=sweety_db
+DB_USER=your_postgres_username
+DB_PASSWORD=your_postgres_password
+
+JWT_SECRET=your_secure_jwt_secret
+
+SEED_USER_EMAIL=demo@example.com
+SEED_USER_PASSWORD=your_demo_password
 ```
 
-Production:
+**Important:** Replace the example values with your own local configuration. Never publish your actual `.env` file or database credentials.
+
+Start the backend server:
 
 ```bash
 npm start
 ```
 
-## Database Seeding
+The backend API will be available at:
 
-Configure the seed credentials in `.env`, then run:
+```text
+http://localhost:5000
+```
+
+### 4. Seed Demo Data
+
+To create the demo user and sample glucose readings, execute:
 
 ```bash
 npm run seed
 ```
 
-## API Base URL
+The seed script uses the `SEED_USER_EMAIL` and `SEED_USER_PASSWORD` environment variables.
+
+Use the same credentials configured in your local `.env` file to log in to the application.
+
+### 5. Frontend Setup
+
+Open a new terminal and run:
+
+```bash
+cd frontend
+npm install
+npm install axios react-router-dom recharts
+```
+
+Start the frontend development server:
+
+```bash
+npm run dev
+```
+
+Open the application in your browser:
+
+```text
+http://localhost:5173
+```
+
+## API Documentation
+
+All backend endpoints use the base URL:
 
 ```text
 http://localhost:5000/api
 ```
 
-## API Endpoints
+### Authentication APIs
 
-### Health
+| Method | Endpoint | Description | Authentication |
+|---|---|---|---|
+| POST | `/auth/register` | Register a new user | No |
+| POST | `/auth/login` | Authenticate a user | No |
 
-- GET /health
+### Blood Glucose Reading APIs
 
-### Authentication
+| Method | Endpoint | Description | Authentication |
+|---|---|---|---|
+| POST | `/readings` | Create a reading | Required |
+| GET | `/readings` | Retrieve readings | Required |
+| GET | `/readings/:id` | Retrieve a specific reading | Required |
+| PUT | `/readings/:id` | Update a reading | Required |
+| DELETE | `/readings/:id` | Delete a reading | Required |
 
-- POST /auth/register
-- POST /auth/login
+### Report APIs
 
-### Readings
+| Method | Endpoint | Description | Authentication |
+|---|---|---|---|
+| GET | `/reports/daily?date=YYYY-MM-DD` | Retrieve daily report | Required |
+| GET | `/reports/month-to-date` | Retrieve current month's report | Required |
+| GET | `/reports/previous-month` | Retrieve previous month's report | Required |
 
-- POST /readings
-- GET /readings
-- GET /readings/:id
-- PUT /readings/:id
-- DELETE /readings/:id
+### Health Check
 
-### Reports
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/health` | Check backend API status |
 
-- GET /reports/daily?date=YYYY-MM-DD
-- GET /reports/month-to-date
-- GET /reports/previous-month
+**Authentication:** Protected endpoints require a valid JWT access token in the request header:
 
-## Authentication
-
-Protected endpoints require a JWT Bearer Token.
-
-```text
-Authorization: Bearer YOUR_TOKEN
+```http
+Authorization: Bearer <your_jwt_token>
 ```
 
-## Validation
+## Validation and Business Rules
 
-- Glucose readings must be whole numbers between 40 and 600.
-- Only four predefined reading slots are supported.
-- One reading per slot per day is allowed.
-- Future reading dates are not allowed.
-- Users can access only their own readings.
+- All required reading fields must be provided.
+- Glucose values must be whole numbers between 40 and 600 mg/dL.
+- Only supported time slots are accepted.
+- A user can record only one reading per time slot per day.
+- A maximum of four readings is allowed per user per day.
+- Future reading dates are not permitted.
+- Users can only access and manage their own readings.
+
+## Testing
+
+The application was tested using Postman and the browser.
+
+Testing includes:
+- User registration and login.
+- JWT authentication and protected routes.
+- Reading creation, retrieval, updating and deletion.
+- Reading validation and duplicate-slot prevention.
+- User data isolation.
+- Daily, month-to-date and previous-month reports.
+- Dashboard summary calculations.
+- Monthly glucose trend chart.
+- Frontend and backend integration.
+
+## Screenshots
+
+Application screenshots can be added here to demonstrate the main features.
+
+Suggested screenshots:
+- Login --> screenshots/login.png
+- Registration page --> screenshots/register.png
+- Dashboard with monthly glucose trend chart --> screenshots/dashboard.png
+- Blood Glucose Readings page --> screenshots/readings.png
+- Daily Report page --> screenshots/daily-report.png
+- Month-to-Date --> screenshots/monthly-reports.png
+
+## Future Improvements
+
+Potential enhancements include:
+- Pagination for reading history.
+- Automated frontend tests.
+- Docker-based application setup.
+- Additional glucose analytics and visualizations.
+
+## Notes
+
+- This project was developed as a full-stack application using React.js, Node.js, Express.js and PostgreSQL.
+- The frontend and backend run as separate development servers.
+- PostgreSQL must be running before starting the backend.
+- Environment variables must be configured locally before running the application.
+- Demo credentials are configured through environment variables and should not be committed to the repository.
+
+## Author
+
+**Developed as a Full-Stack Developer Assignment**
+
+**Project:** Sweety – Blood Glucose Tracker
+
+**Technologies:** React.js | Node.js | Express.js | PostgreSQL
